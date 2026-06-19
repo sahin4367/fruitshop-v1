@@ -98,7 +98,7 @@ project/
 ├── testimonial.html
 └── wishlist.html
 ```
-<img width="546" height="880" alt="image" src="https://github.com/user-attachments/assets/c0668bdd-7760-4c73-ad1c-e6e5519854e0" />
+<img width="1050" height="835" alt="image" src="https://github.com/user-attachments/assets/cc8fb6a6-d218-4b84-8819-76a4753c2047" />
 
 ---
 
@@ -142,7 +142,7 @@ You can start the project using one of the following methods:
 * Open `index.html` directly in any modern browser such as **Google Chrome**, **Microsoft Edge**, or **Safari**.
 * If you are using **Visual Studio Code**, install the **Live Server** extension and run the project locally.
 
-<img width="1050" height="835" alt="image" src="https://github.com/user-attachments/assets/cc8fb6a6-d218-4b84-8819-76a4753c2047" />
+<img width="546" height="880" alt="image" src="https://github.com/user-attachments/assets/c0668bdd-7760-4c73-ad1c-e6e5519854e0" />
 <img width="471" height="699" alt="image" src="https://github.com/user-attachments/assets/41914457-90ba-41d7-a1da-47804dbbe034" />
 
 ---
