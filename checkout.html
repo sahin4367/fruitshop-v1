@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ödəniş - Şəhərin Meyvə Tərəvəz Dükani</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome (İkonlar üçün) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #81c408;
+            --dark-green: #5c8f03;
+            --orange-theme: #ffb524;
+        }
+        .text-primary {
+            color: var(--primary-green) !important;
+        }
+        .bg-primary-green {
+            background-color: var(--primary-green) !important;
+        }
+        .btn-custom {
+            background-color: var(--primary-green);
+            color: white;
+            border-radius: 30px;
+            padding: 12px 30px;
+            border: none;
+            transition: 0.3s;
+        }
+        .btn-custom:hover {
+            background-color: var(--dark-green);
+            color: white;
+        }
+        .page-header {
+            background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url('https://images.unsplash.com/photo-1610348725531-843dff563e2c?q=80&w=1920') no-repeat center center;
+            background-size: cover;
+            padding: 60px 0;
+            margin-bottom: 50px;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 0.25px rgba(129, 196, 8, 0.5);
+        }
+        /* Kart məlumatları bölməsi gizli başlayır */
+        #card-info-section {
+            display: none;
+            transition: all 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOPBAR -->
+    <div class="bg-primary-green text-white py-2 d-none d-xl-block" style="border-radius: 0 0 20px 20px; margin: 0 40px;">
+        <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
+            <div>
+                <span class="me-3"><i class="fas fa-map-marker-alt me-2 text-warning"></i> 1083 , Baku</span>
+                <span><i class="fas fa-envelope me-2 text-warning"></i> ferma-bazar43@ferms.com</span>
+            </div>
+            <div>
+                <a href="#" class="text-white text-decoration-none me-3 small">Məxfilik Siyasəti</a> /
+                <a href="#" class="text-white text-decoration-none me-3 small">İstifadə Şərtləri</a> /
+                <a href="#" class="text-white text-decoration-none small">Satış və Geri Ödənişlər</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="container-fluid px-4 mt-3">
+        <nav class="navbar navbar-light bg-white navbar-expand-xl">
+            <a href="index.html" class="navbar-brand">
+                <h1 class="text-primary display-6 fw-bold m-0">Şəhərin Meyvə Tərəvəz Dükani</h1>
+            </a>
+            <button class="navbar-toggler py-2 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="fa fa-bars text-primary"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse bg-white" id="navbarCollapse">
+                <div class="navbar-nav mx-auto">
+                    <a href="index.html" class="nav-item nav-link">Ana səhifə</a>
+                    <a href="shop.html" class="nav-item nav-link">Mağaza</a>
+                    <a href="shop-detail.html" class="nav-item nav-link">Məhsul detalları</a>
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Səhifələr</a>
+                        <div class="dropdown-menu m-0 bg-secondary rounded-0">
+                            <a href="cart.html" class="dropdown-item">Səbət</a>
+                            <a href="checkout.html" class="dropdown-item active">Ödəniş</a>
+                            <a href="testimonial.html" class="dropdown-item">Rəylər</a>
+                            <a href="404.html" class="dropdown-item">Yeni Məhsullar</a>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="nav-item nav-link">Əlaqə</a>
+                </div>
+                
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-secondary rounded-circle me-3" style="width: 45px; height: 45px; border-color: var(--orange-theme);">
+                        <i class="fas fa-search text-primary"></i>
+                    </button>
+                    <a href="cart.html" class="position-relative me-3 my-auto">
+                        <i class="fa fa-shopping-bag fa-2x text-primary"></i>
+                        <span id="nav-cart-count" class="position-absolute bg-warning rounded-circle d-flex align-items-center justify-content-center text-dark px-1" style="top:-5px; left:15px; height:20px; min-width:20px">2</span>
+                    </a>
+                    <a href="wishlist.html" class="position-relative me-3 my-auto">
+                        <i class="far fa-heart fa-2x" style="color: var(--primary-green);"></i>
+                        <span class="position-absolute rounded-circle d-flex align-items-center justify-content-center text-white px-1" style="top:-5px; left:15px; height:20px; min-width:20px; background-color: var(--primary-green);">0</span>
+                    </a>
+                    <a href="#" class="my-auto">
+                        <i class="fas fa-user fa-2x" style="color: var(--primary-green);"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- SƏHİFƏ BAŞLIĞI -->
+    <div class="container-fluid page-header text-center">
+        <h1 class="text-dark display-4 fw-bold">Sifarişin Rəsmiləşdirilməsi</h1>
+        <ol class="breadcrumb justify-content-center mb-0">
+            <li class="breadcrumb-item"><a href="index.html" class="text-primary text-decoration-none">Ana səhifə</a></li>
+            <li class="breadcrumb-item active text-dark">Ödəniş</li>
+        </ol>
+    </div>
+
+    <!-- CHECKOUT KONTENT -->
+    <div class="container my-5">
+        <form id="checkoutForm" novalidate>
+            <div class="row g-5">
+                <!-- SOL TƏRƏF: FATURA MƏLUMATLARI -->
+                <div class="col-lg-7">
+                    <h4 class="fw-bold mb-4 text-dark pb-2 border-bottom">Çatdırılma Məlumatları</h4>
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Adınız <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control py-2.5 rounded-3" id="firstName" required>
+                            <div class="invalid-feedback">Zəhmət olmasa adınızı daxil edin.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Soyadınız <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control py-2.5 rounded-3" id="lastName" required>
+                            <div class="invalid-feedback">Zəhmət olmasa soyadınızı daxil edin.</div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Tam Ünvan <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control py-2.5 rounded-3" id="address" placeholder="Küçə ev mənzil məlumatları..." required>
+                            <div class="invalid-feedback">Çatdırılma ünvanı mütləqdir.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Şəhər / Rayon <span class="text-danger">*</span></label>
+                            <select class="form-select py-2.5 rounded-3" id="city" required>
+                                <option value="" selected disabled>Seçin...</option>
+                                <option value="Baku">Bakı</option>
+                                <option value="Sumqayit">Sumqayıt</option>
+                                <option value="Ganja">Gəncə</option>
+                                <option value="Absheron">Abşeron</option>
+                            </select>
+                            <div class="invalid-feedback">Zəhmət olmasa şəhər seçin.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Mobil Telefon <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control py-2.5 rounded-3" id="phone" placeholder="+994 (XX) XXX-XX-XX" required>
+                            <div class="invalid-feedback">Telefon nömrəsi daxil edilməlidir.</div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">E-poçt Ünvanı</label>
+                            <input type="email" class="form-control py-2.5 rounded-3" id="email" placeholder="nümunə@mail.com">
+                        </div>
+                        <div class="col-12 mt-3">
+                            <label class="form-label fw-semibold">Sifariş Qeydləri (Könüllü)</label>
+                            <textarea class="form-control rounded-3" id="notes" rows="4" placeholder="Kuryer üçün xüsusi qeydləriniz..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SAĞ TƏRƏF: SİFARİŞİN YEKUNU VƏ ÖDƏNİŞ -->
+                <div class="col-lg-5">
+                    <div class="bg-light p-4 rounded-4 border">
+                        <h4 class="fw-bold mb-4 text-dark pb-2 border-bottom">Sifarişiniz</h4>
+                        
+                        <!-- Dinamik JS məhsul siyahısı -->
+                        <div id="checkout-products-list" class="mb-4">
+                            <!-- JS bura məhsulları dolduracaq -->
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2 pb-2 border-bottom text-muted">
+                            <span>Məhsul Cəmi:</span>
+                            <span id="subtotal-amount" class="fw-bold text-dark">0.00 AZN</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3 pb-3 border-bottom text-muted">
+                            <span>Çatdırılma:</span>
+                            <span class="text-success fw-bold">Pulsuz</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="fs-5 fw-bold">Yekun Ödəniş:</span>
+                            <span id="total-amount" class="fs-5 fw-bold text-primary">0.00 AZN</span>
+                        </div>
+
+                        <!-- ÖDƏNİŞ ÜSULLARI -->
+                        <h5 class="fw-bold mb-3 text-dark">Ödəniş Metodu</h5>
+                        <div class="mb-3">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="payCash" value="cash" checked>
+                                <label class="form-check-label fw-semibold" for="payCash">Qapıda Nağd Ödəniş</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="payCard" value="card">
+                                <label class="form-check-label fw-semibold" for="payCard">Onlayn Kart ilə Ödəniş</label>
+                            </div>
+                        </div>
+
+                        <!-- Kart Məlumatları Sahəsi (Yalnız Kart seçiləndə JS ilə açılır) -->
+                        <div id="card-info-section" class="p-3 bg-white border rounded-3 mb-4">
+                            <div class="row g-2">
+                                <div class="col-12">
+                                    <label class="small fw-bold text-muted">Kartın Üzərindəki Ad</label>
+                                    <input type="text" class="form-control form-control-sm" id="cardName">
+                                </div>
+                                <div class="col-12">
+                                    <label class="small fw-bold text-muted">Kartın Nömrəsi</label>
+                                    <input type="text" class="form-control form-control-sm" id="cardNumber" placeholder="1111 2222 3333 4444" maxlength="19">
+                                </div>
+                                <div class="col-6">
+                                    <label class="small fw-bold text-muted">Son Tarix</label>
+                                    <input type="text" class="form-control form-control-sm" id="cardExpiry" placeholder="AA/YY" maxlength="5">
+                                </div>
+                                <div class="col-6">
+                                    <label class="small fw-bold text-muted">CVV/CVC</label>
+                                    <input type="password" class="form-control form-control-sm" id="cardCvv" placeholder="***" maxlength="3">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sifarişi Tamamla Düyməsi -->
+                        <button type="submit" class="btn btn-custom w-100 fw-bold fs-5" id="btnSubmitOrder">
+                            <span id="btn-text">Sifarişi Təsdiqlə</span>
+                            <span id="btn-spinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- UĞURLU SİFARİŞ MODALI -->
+    <div class="modal fade" id="successModal" data-bs-backdrop="static" tabindex="-1">
+        <div class="modal-content modal-dialog modal-dialog-centered text-center p-4 rounded-4 border-0 shadow">
+            <div class="modal-body">
+                <i class="fas fa-check-circle fa-4x text-success mb-3 animate__animated animate__zoomIn"></i>
+                <h3 class="fw-bold text-dark">Sifarişiniz Qəbul Edildi!</h3>
+                <p class="text-muted mt-2">Sifariş nömrəniz: <strong class="text-primary" id="orderIdText">#SH-58473</strong></p>
+                <p class="small text-muted">Tezliklə operatorlarımız sizinlə əlaqə saxlayacaq. Şəhərin dükanını seçdiyiniz üçün təşəkkür edirik!</p>
+                <button type="button" class="btn btn-custom mt-3 px-5" onclick="window.location.href='index.html'">Ana Səhifəyə Qayıt</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JAVASCRIPT LOGIKA (FORMA, HESABLAMA VƏ MODAL İDARƏSİ) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // 1. Simulyasiya edilən səbət məlumatları (Massiv)
+            const cartData = [
+                { id: 1, name: "Orqanik Qırmızı Alma", price: 3.50, qty: 2 },
+                { id: 2, name: "Şirin Tropik Banan", price: 4.20, qty: 1 }
+            ];
+
+            const productsListContainer = document.getElementById("checkout-products-list");
+            const subtotalEl = document.getElementById("subtotal-amount");
+            const totalEl = document.getElementById("total-amount");
+            const navCartCount = document.getElementById("nav-cart-count");
+
+            // 2. Səbət məhsullarını dinamik olaraq sağ bloka yazdırmaq və hesablamaq
+            let subtotal = 0;
+            let totalQty = 0;
+            productsListContainer.innerHTML = "";
+
+            cartData.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                subtotal += itemTotal;
+                totalQty += item.qty;
+
+                productsListContainer.innerHTML += `
+                    <div class="d-flex justify-content-between align-items-center mb-2 small text-dark">
+                        <span>${item.name} <strong class="text-primary">x ${item.qty}</strong></span>
+                        <span class="fw-bold">${itemTotal.toFixed(2)} AZN</span>
+                    </div>
+                `;
+            });
+
+            // Qiymətləri render etmək
+            subtotalEl.innerText = subtotal.toFixed(2) + " AZN";
+            totalEl.innerText = subtotal.toFixed(2) + " AZN";
+            navCartCount.innerText = totalQty;
+
+            // 3. Ödəniş metodunun dəyişməsinə görə Kart formasını açıb/bağlamaq
+            const payCashRadio = document.getElementById("payCash");
+            const payCardRadio = document.getElementById("payCard");
+            const cardInfoSection = document.getElementById("card-info-section");
+
+            // Elementlərin etibarlı saxlanması üçün input referansları
+            const cardName = document.getElementById("cardName");
+            const cardNumber = document.getElementById("cardNumber");
+            const cardExpiry = document.getElementById("cardExpiry");
+            const cardCvv = document.getElementById("cardCvv");
+
+            function togglePaymentFields() {
+                if (payCardRadio.checked) {
+                    cardInfoSection.style.display = "block";
+                    cardName.setAttribute("required", "true");
+                    cardNumber.setAttribute("required", "true");
+                    cardExpiry.setAttribute("required", "true");
+                    cardCvv.setAttribute("required", "true");
+                } else {
+                    cardInfoSection.style.display = "none";
+                    cardName.removeAttribute("required");
+                    cardNumber.removeAttribute("required");
+                    cardExpiry.removeAttribute("required");
+                    cardCvv.removeAttribute("required");
+                }
+            }
+
+            payCashRadio.addEventListener("change", togglePaymentFields);
+            payCardRadio.addEventListener("change", togglePaymentFields);
+
+            // Kart nömrəsi üçün avtomatik boşluq buraxma formatı (İnteraktivlik)
+            cardNumber.addEventListener("input", function (e) {
+                e.target.value = e.target.value.replace(/[^\d]/g, '').replace(/(.{4})/g, '$1 ').trim();
+            });
+
+            // Tarix üçün format (AA/YY)
+            cardExpiry.addEventListener("input", function (e) {
+                let val = e.target.value.replace(/[^\d]/g, '');
+                if (val.length >= 2) {
+                    e.target.value = val.substring(0,2) + '/' + val.substring(2,4);
+                } else {
+                    e.target.value = val;
+                }
+            });
+
+            // 4. Form Submit & Validation Prosesi
+            const form = document.getElementById("checkoutForm");
+            const btnSubmit = document.getElementById("btnSubmitOrder");
+            const btnText = document.getElementById("btn-text");
+            const btnSpinner = document.getElementById("btn-spinner");
+
+            form.addEventListener("submit", function (e) {
+                e.preventDefault(); // Səhifənin yenilənməsinin qarşısını alırıq
+
+                // Bootstrap validasiyasını yoxlayırıq
+                if (!form.checkValidity()) {
+                    e.stopPropagation();
+                    form.classList.add("was-validated");
+                    // Səhv olan ilk elementə fokuslanma
+                    const firstInvalid = form.querySelector(":invalid");
+                    if (firstInvalid) firstInvalid.focus();
+                } else {
+                    // Əgər hər şey düzgündürsə, yüklənmə simulyasiyası başlasın
+                    btnSubmit.disabled = true;
+                    btnText.innerText = "Sifariş göndərilir...";
+                    btnSpinner.classList.remove("d-none");
+
+                    // 1.5 saniyəlik server gözləmə effekti (Simulyasiya)
+                    setTimeout(() => {
+                        // Təsadüfi Sifariş ID-si yaradırıq
+                        const randomOrderId = "#SH-" + Math.floor(10000 + Math.random() * 90000);
+                        document.getElementById("orderIdText").innerText = randomOrderId;
+
+                        // Düyməni sıfırlayırıq
+                        btnSubmit.disabled = false;
+                        btnText.innerText = "Sifarişi Təsdiqlə";
+                        btnSpinner.classList.add("d-none");
+
+                        // Uğurlu modalı ekranda göstəririk
+                        const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+                        successModal.show();
+                        
+                        // Formanı təmizləyirik
+                        form.reset();
+                        form.classList.remove("was-validated");
+                        togglePaymentFields();
+                    }, 1500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

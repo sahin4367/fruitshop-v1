@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tədarükçü Profili & Aqrar Analitika</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-green: #81c408;
+            --dark-green: #5c8f03;
+            --orange-theme: #ffb524;
+            --dark-navy: #1f3e30;
+            --light-bg: #f4f7f6;
+            --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fafafa;
+        }
+
+        h1, h2, h3, h4, h5, h6, .navbar-brand {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* ==================== NAVBAR PREMIUM UNIFICATION ==================== */
+        .fixed-top-wrapper {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            transition: var(--transition-smooth);
+            z-index: 1050;
+        }
+
+        .topbar {
+            background-color: var(--primary-green) !important;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .navbar {
+            padding: 15px 0;
+            transition: var(--transition-smooth);
+        }
+
+        .text-primary-custom {
+            color: var(--primary-green) !important;
+        }
+
+        .navbar-brand h1 {
+            font-size: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar .nav-link {
+            font-weight: 500;
+            color: #45595b !important;
+            margin: 0 10px;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .navbar .nav-link:hover, .navbar .nav-link.active {
+            color: var(--primary-green) !important;
+        }
+
+        .navbar .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-green);
+            transition: var(--transition-smooth);
+        }
+
+        .navbar .nav-link:hover::after, .navbar .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* İkon Linkləri */
+        .navbar-icon-link {
+            color: var(--primary-green) !important;
+            transition: transform 0.2s;
+            text-decoration: none;
+        }
+        
+        .navbar-icon-link:hover {
+            transform: scale(1.1);
+            color: var(--dark-green) !important;
+        }
+
+        .badge-orange {
+            background-color: var(--orange-theme) !important;
+            color: #45595b !important;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        .badge-green {
+            background-color: var(--primary-green) !important;
+            color: white !important;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+
+        /* Search Trigger */
+        .btn-search-trigger {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--orange-theme) !important;
+            background: white;
+            color: var(--primary-green);
+            transition: var(--transition-smooth);
+        }
+        .btn-search-trigger:hover {
+            background: var(--orange-theme);
+            color: white;
+        }
+
+        /* ==================== SƏHİFƏ BAŞLIĞI (PAGE HEADER) ==================== */
+        .page-header {
+            background: linear-gradient(135deg, rgba(31, 62, 48, 0.85), rgba(129, 196, 8, 0.75)), url('https://images.unsplash.com/photo-1610348725531-843dff563e2c?q=80&w=1920') no-repeat center center;
+            background-size: cover;
+            padding: 100px 0;
+            color: white;
+            margin-top: 140px;
+            border-radius: 0 0 30px 30px;
+        }
+
+        /* ==================== DETAL VƏ RANDOM METRİKLƏR ==================== */
+        .main-img-card {
+            border: none;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.04);
+            background: white;
+            border-radius: 24px;
+            transition: var(--transition-smooth);
+        }
+
+        .metric-table b {
+            color: var(--dark-navy);
+        }
+
+        .benefit-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.02);
+            border-left: 5px solid var(--primary-green);
+            transition: var(--transition-smooth);
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        .benefit-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(129, 196, 8, 0.1);
+            background: #fafff5;
+        }
+
+        .benefit-icon-box {
+            width: 45px;
+            height: 45px;
+            background: rgba(129, 196, 8, 0.1);
+            color: var(--dark-green);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .btn-refresh {
+            background: var(--dark-navy);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+        .btn-refresh:hover {
+            background: var(--primary-green);
+            color: white;
+            box-shadow: 0 8px 20px rgba(129, 196, 8, 0.3);
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: var(--dark-navy);
+            color: #cedad4;
+            padding: 80px 0 30px 0;
+            margin-top: 100px;
+            border-radius: 30px 30px 0 0;
+        }
+        .footer a {
+            color: rgba(255,255,255,0.6);
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+        .footer a:hover {
+            color: var(--primary-green);
+            padding-left: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid fixed-top px-0 fixed-top-wrapper">
+      <div class="container-fluid topbar d-none d-lg-block">
+        <div class="container px-0 d-flex justify-content-between text-white">
+          <div class="top-info">
+            <span class="me-3"><i class="fas fa-map-marker-alt me-2 text-warning"></i>1083 Baku, Azerbaijan</span>
+            <span><i class="fas fa-envelope me-2 text-warning"></i>ferma-bazar43@ferms.com</span>
+          </div>
+          <div class="top-link">
+            <a href="#" class="text-white text-decoration-none mx-2"><small>Logistika</small></a>/
+            <a href="#" class="text-white text-decoration-none mx-2"><small>Fermer Portalı</small></a>/
+            <a href="#" class="text-white text-decoration-none ms-2"><small>Müqavilələr</small></a>
+          </div>
+        </div>
+      </div>
+        
+      <div class="container px-0">
+        <nav class="navbar navbar-expand-xl navbar-light py-3">
+            <a href="index.html" class="navbar-brand">
+                <h1 class="text-primary-custom fw-bold m-0">Şəhərin <span style="color: var(--dark-navy)">Mağaza və Tədbirləri</span></h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="fa fa-bars text-primary-custom"></span>
+            </button>
+
+            <div class="collapse navbar-collapse bg-white" id="navbarCollapse">
+                <div class="navbar-nav mx-auto">
+                    <a href="index.html" class="nav-item nav-link">Ana səhifə</a>
+                    <a href="shop.html" class="nav-item nav-link">Mağaza</a>
+                    <a href="shop-detail.html" class="nav-item nav-link active">Məhsul detalları</a>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 m-3 m-xl-0">
+                    <button class="btn btn-search-trigger rounded-circle d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;" data-bs-toggle="modal" data-bs-target="#searchModal">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    
+                    <a href="cart.html" class="position-relative p-2 navbar-icon-link">
+                        <i class="fa fa-shopping-bag fa-2x"></i>
+                        <span id="cart-count" class="position-absolute badge-orange rounded-circle d-flex align-items-center justify-content-center px-1" style="top:0px; right:0px; height:20px; min-width:20px;">0</span>
+                    </a>
+                    
+                    <a href="wishlist.html" class="position-relative p-2 navbar-icon-link">
+                        <i class="far fa-heart fa-2x"></i>
+                        <span id="wishlist-count" class="position-absolute badge-green rounded-circle d-flex align-items-center justify-content-center px-1" style="top:0px; right:0px; height:20px; min-width:20px;">0</span>
+                    </a>
+                    
+                    <a href="me.html" class="p-2 navbar-icon-link">
+                        <i class="fas fa-user fa-2x"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+      </div>
+    </div>
+
+    <div class="container-fluid page-header text-center">
+        <h1 class="display-5 fw-bold text-white mb-2">Tədarük Sektoru və Laboratoriya</h1>
+        <p class="lead text-white-50">Makro tərəfdaşlar üçün məhsul keyfiyyəti və orqanik fayda cədvəli</p>
+    </div>
+
+    <div class="container my-5">
+        <div class="row g-5">
+            
+            <div class="col-lg-5">
+                <div class="main-img-card text-center p-4 mb-4">
+                    <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?q=80&w=800" class="img-fluid rounded-4 shadow-sm" alt="Məhsul">
+                </div>
+
+                <div class="card border-0 bg-light p-4 rounded-4 shadow-sm">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fas fa-flask text-primary me-2"></i>Korporativ Satış Metrikləri</h5>
+                    <table class="table table-sm table-borderless m-0 small text-muted metric-table">
+                        <tr>
+                            <td class="py-2"><b>Minimum Sifariş:</b></td>
+                            <td class="py-2">500 Kq (Topdan Distribusiya)</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2"><b>Sertifikasiya:</b></td>
+                            <td class="py-2"><span class="badge bg-success px-2 py-1">SGS 100% Organic Eco</span></td>
+                        </tr>
+                        <tr>
+                            <td class="py-2"><b>Logistik Region:</b></td>
+                            <td class="py-2">Quba-Xaçmaz və Lənkəran Fermaları</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2"><b>Soyuq Zəncir (Cold Chain):</b></td>
+                            <td class="py-2">Təmin olunur (+4°C Refriperator)</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <span class="badge bg-success px-3 py-2 text-white rounded-pill mb-2"><i class="fas fa-check-circle me-1"></i> Dövlət Reyestrli Aqrar Tədarük</span>
+                <h2 class="fw-bold text-dark mb-2">Quba Meyvə-Tərəvəz Korpusu</h2>
+                <p class="text-primary fw-bold fs-4 mb-3">B2B Müqavilə Qiymətləri <span class="text-muted fs-6 fw-normal">(Həcmə görə tənzimlənir)</span></p>
+                <p class="text-muted">Böyük marketlər şəbəkələrinə (Bravo, Araz, Tamstore) və mərkəzi topdan bazarlara vaxtında, qatqısız və laboratoriya təsdiqli kənd təsərrüfatı mallarının nəqlini həyata keçiririk.</p>
+                
+                <div class="d-flex align-items-center gap-3 my-4">
+                    <a href="contact.html" class="btn btn-success bg-primary-green border-0 rounded-pill px-5 py-3 fw-bold shadow-sm">
+                        <i class="fas fa-file-contract me-2"></i> Müqavilə Paketləri ilə Tanış Ol
+                    </a>
+                </div>
+
+                <hr class="my-5">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="fw-bold text-dark m-0">
+                        <i class="fas fa-heartbeat text-danger me-2"></i>Aqrar Analitika: Məhsulların Sağlamlıq Siyahısı
+                    </h4>
+                    <button class="btn btn-refresh btn-sm shadow-sm" onclick="renderRandomBenefits()">
+                        <i class="fas fa-sync-alt me-1"></i> Yenilə / Qarışdır
+                    </button>
+                </div>
+                
+                <p class="small text-muted mb-4">Massivdə olan 30 növ strateji aqrar məhsulun insan orqanizminə laborator və bioloji xeyirləri (Hər dəfə 4-ü təsadüfi seçilir):</p>
+
+                <div class="row g-3" id="dynamicBenefitsGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h4 class="fw-bold text-white mb-3">Şəhərin Aqrar Logistika</h4>
+                    <p class="small text-white-50">Ölkənin ən iri retail şəbəkələri və topdansatış bazarları ilə kəndli arasında birbaşa rəqəmsal körpü yaradırıq.</p>
+                </div>
+                <div class="col-6 col-lg-4 offset-lg-2">
+                    <h6 class="fw-bold text-white mb-3">İnteqrasiya Linkləri</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="index.html">B2B Portalı</a></li>
+                        <li class="mb-2"><a href="shop.html">Şəbəkələr</a></li>
+                        <li class="mb-2"><a href="contact.html">Korporativ Əlaqə</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2">
+                    <h6 class="fw-bold text-white mb-3">Dəstək</h6>
+                    <p class="small text-white-50 mb-2"><i class="fas fa-phone me-2 text-warning"></i> +994 (55) 123-4567</p>
+                </div>
+            </div>
+            <hr class="bg-white-50 my-4">
+            <div class="row small text-white-50">
+                <div class="col-md-6"><p class="m-0">&copy; 2026 Şəhərin Aqrar Şəbəkəsi. Bütün hüquqlar qorunur.</p></div>
+                <div class="col-md-6 text-md-end"><p class="m-0">Hazırladı: <span class="text-white fw-bold">Sahin Quliyev</span></p></div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content rounded-0">
+          <div class="modal-header">
+            <h5 class="modal-title">Şəbəkə və ya Bazar Axtarışı</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Bağla"></button>
+          </div>
+          <div class="modal-body d-flex align-items-center">
+            <div class="input-group w-75 mx-auto d-flex">
+              <input type="search" class="form-control p-3" placeholder="Şəbəkə adı yazın..." autocomplete="off"/>
+              <span class="input-group-text p-3"><i class="fa fa-search"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bundle.min.js"></script>
+
+    <script>
+        const agricultureData = [
+            { name: "Alma (Qırmızı)", benefit: "Bol lifli struktura malik olduğu üçün mədə və bağırsaq fəaliyyətini tam tənzimləyir, həzmi asanlaşdırır.", icon: "fa-apple-alt" },
+            { name: "Heyva", benefit: "Ürək-damar sistemini qoruyur, tərkibindəki tanin maddəsi sayəsində mədə iltihabının qarşısını alır.", icon: "fa-seedling" },
+            { name: "Nar", benefit: "Güclü antioksidantdır. Qan təzyiqini (təzyiqi) aşağı salır və damarların elastikliyini bərpa edir.", icon: "fa-tint" },
+            { name: "Sarımsaq", benefit: "Təbii antibiotikdir. İmmuniteti maksimum dərəcədə gücləndirir və infeksiyalara qarşı qalxan yaradır.", icon: "fa-shield-alt" },
+            { name: "Brokoli", benefit: "C və K vitaminləri ilə zəngindir. Hüceyrələrin yenilənməsinə kömək edir, toxins bədəndən xaric edir.", icon: "fa-leaf" },
+            { name: "Kivi", benefit: "Günlük Vitamin C ehtiyacını 100% qarşılayır. Dəri sağlamlığını qoruyur və kollagen sintezini artırır.", icon: "fa-circle-notch" },
+            { name: "Kök (Yerkökü)", benefit: "Tərkibindəki Beta-karoten sayəsində göz tor qişasını qoruyur və görmə qabiliyyətini kəskinləşdirir.", icon: "fa-eye" },
+            { name: "Göyəm", benefit: "Böyrəklərin filtrasiya işini yaxşılaşdırır, bədəndəki artıq mayeni və şişkinliyi aradan qaldırır.", icon: "fa-vial" },
+            { name: "İspanaq", benefit: "Yüksək dəmir və maqnezium qaynağıdır. Qan azlığının qarşısını alır və sümükləri bərkidir.", icon: "fa-dumbbell" },
+            { name: "Pomidor", benefit: "Tərkibindəki Likopin maddəsi sayəsində dərini ultrabənövşəyi şüalardan qoruyur və qocalmanı ləngidir.", icon: "fa-sun" },
+            { name: "Xiyar", benefit: "95%-i sudan ibarətdir. Bədənin su balansını qoruyur, böyrək daşlarının yuyulmasına kömək edir.", icon: "fa-water" },
+            { name: "Limon", benefit: "Qanı və qaraciyəri təmizləyir. PH balansını qoruyaraq bədənin asidlik dərəcəsini aşağı salır.", icon: "fa-lemon" },
+            { name: "Cəfəri", benefit: "Metabolizmanı sürətləndirir, piy piylənməsinin qarşısını alır və güclü sidikqovucudur.", icon: "fa-compress-alt" },
+            { name: "Zəncəfil", benefit: "Mədə bulantısını dərhal kəsir, oynaq ağrılarını azaldır və bədəni daxildən qızışdırır.", icon: "fa-fire" },
+            { name: "Gilas", benefit: "Melatonin hormonu ehtiva edir. Yuxu rejimini tənzimləyir və əsəb sistemini sakitləşdirir.", icon: "fa-moon" },
+            { name: "Badımcan", benefit: "Beyin hüceyrələrinin membranlarını qoruyan nasunin antioksidantı ilə zəngindir, yaddaşı gücləndirir.", icon: "fa-brain" },
+            { name: "Bibər (Şirin)", benefit: "Metabolik dərəcəni artırır. Tərkibindəki kapsaisin maddəsi yağ yandırılmasını aktivləşdirir.", icon: "fa-bolt" },
+            { name: "Kartof", benefit: "Yüksək kalium sayəsində sinir siqnallarının ötürülməsini sürətləndirir və enerji bəxş edir.", icon: "fa-battery-full" },
+            { name: "Qoz", benefit: "Omeqa-3 yağ turşuları ilə zəngindir. Zehni fəaliyyəti artırır və pis xolesterolu təmizləyir.", icon: "fa-lightbulb" },
+            { name: "Fındıq", benefit: "E vitamini anbarıdır. Ürək əzələlərini qidalandırır və damar sərtləşməsinin qarşısını alır.", icon: "fa-heart" },
+            { name: "Soğan", benefit: "Xrom elementi ehtiva edir. Qan şəkərini balansda saxlayır, diabet riskini azaldır.", icon: "fa-percentage" },
+            { name: "Çuğundur", benefit: "Nitratlarla zəngindir. Beyinə və əzələlərə gedən oksigen miqdarını artıraraq fiziki dözümlülüyü çoxaldır.", icon: "fa-running" },
+            { name: "Qarpız", benefit: "Tərkibindəki sitrulin maddəsi əzələ ağrılarını azaldır və ağır idmandan sonra bədəni bərpa edir.", icon: "fa-pills" },
+            { name: "Yemiş", benefit: "A və C vitaminləri kompleksi sayəsində immun baryerini keçilməz edir, böyrəkləri qumdan təmizləyir.", icon: "fa-shield-alt" },
+            { name: "Banan", benefit: "Serotonin ifrazını stimullaşdırır, depressiya və stress səviyyəsini aşağı salır.", icon: "fa-smile" },
+            { name: "Üzüm", benefit: "Resveratrol ehtiva edir. Uzunömürlülük genini aktivləşdirir və xərçəng hüceyrələrinin yaranmasını əngəlləyir.", icon: "fa-hourglass-half" },
+            { name: "Göyərti (Keşniş)", benefit: "Ağır metalları bədəndən və qan dövranından təmizləyən detoks effektinə malikdir.", icon: "fa-recycle" },
+            { name: "Qarağat", benefit: "Göz təzyiqini tənzimləyir, kapilyar damarları gücləndirir və kapilyar qanamaların qarşısını alır.", icon: "fa-vector-square" },
+            { name: "Çiyələk", benefit: "Fol turşusu ilə zəngindir. Hüceyrə bölünməsini tənzimləyir və dərini təravətləndirir.", icon: "fa-magic" },
+            { name: "Balqabaq", benefit: "Yüksək sink qaynağıdır. Saç köklərini bərkidir, tökülmənin qarşısını alır və dırnaqları gücləndirir.", icon: "fa-user-tie" }
+        ];
+
+        function renderRandomBenefits() {
+            const grid = document.getElementById("dynamicBenefitsGrid");
+            grid.innerHTML = "";
+            let shuffled = [...agricultureData].sort(() => 0.5 - Math.random());
+            let selectedItems = shuffled.slice(0, 4);
+
+            selectedItems.forEach((item, index) => {
+                const col = document.createElement("div");
+                col.className = "col-md-6";
+                col.innerHTML = `
+                    <div class="benefit-card shadow-sm h-100">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <div class="benefit-icon-box"><i class="fas ${item.icon}"></i></div>
+                            <h6 class="fw-bold text-dark mb-0">${item.name}</h6>
+                        </div>
+                        <p class="small text-muted mb-0">${item.benefit}</p>
+                    </div>
+                `;
+                grid.appendChild(col);
+                setTimeout(() => {
+                    col.querySelector('.benefit-card').classList.add('show');
+                }, index * 100);
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", renderRandomBenefits);
+    </script>
+</body>
+</html> 

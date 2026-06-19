@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="utf-8" />
+    <title>Problem çıxdı? | Şakirin meyvə tərəvəz dükanı</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Raleway:wght@600;800&display=swap" rel="stylesheet" />
+
+    <!-- Icon Font Stylesheet -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet" />
+    
+    <!-- ==================== HEÇ YERDƏ OLMAYAN QƏRİBƏ 404 ANIMASİYALARI ==================== -->
+    <style>
+        body {
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        /* 1. Girişdə Mətnlərin Dartılaraq Dumanlanması */
+        .weird-404-title {
+            opacity: 0;
+            filter: blur(15px);
+            letter-spacing: 20px;
+            color: #1f3e30;
+            animation: weirdBlurIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        .weird-p-text {
+            opacity: 0;
+            filter: blur(10px);
+            animation: weirdBlurIn 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s forwards;
+        }
+
+        @keyframes weirdBlurIn {
+            0% { opacity: 0; filter: blur(15px); letter-spacing: 20px; transform: scale(1.3); }
+            100% { opacity: 1; filter: blur(0); letter-spacing: normal; transform: scale(1); }
+        }
+
+        /* 2. Xəta İkonunun Rezin Kimi Əyilməsi və Glitch (Xaotik) Dönüşü */
+        .elastic-icon-wrapper {
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .elastic-icon {
+            font-size: 7rem;
+            color: #ffb524; /* Fruitables Narıncısı */
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55), color 0.4s ease;
+        }
+
+        .elastic-icon-wrapper:hover .elastic-icon {
+            color: #81c408; /* Hoverda Yaşıl olur */
+            transform: scale(0.85) rotate(25deg);
+            animation: glitchShake 0.2s infinite alternate;
+        }
+
+        @keyframes glitchShake {
+            0% { transform: scale(0.85) rotate(23deg) translate(2px, -2px); filter: hue-rotate(0deg); }
+            100% { transform: scale(0.85) rotate(27deg) translate(-2px, 2px); filter: hue-rotate(90deg); }
+        }
+
+        /* 3. Maye ilə Dolan Düymə (Liquid Fill) */
+        .liquid-btn {
+            position: relative;
+            border: 2px solid #81c408 !important;
+            background: transparent;
+            color: #81c408 !important;
+            font-weight: 700;
+            font-size: 1.1rem;
+            overflow: hidden;
+            z-index: 1;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .liquid-btn span {
+            position: relative;
+            z-index: 3;
+        }
+
+        .liquid-btn::before {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: #ffb524; /* Narıncı maye dalğası */
+            border-radius: 40% 45% 42% 40%;
+            transition: all 0.8s cubic-bezier(0.5, 1.6, 0.4, 0.7);
+            z-index: 2;
+        }
+
+        .liquid-btn:hover {
+            color: #1f3e30 !important;
+            border-color: #ffb524 !important;
+        }
+
+        .liquid-btn:hover::before {
+            top: -10%;
+            border-radius: 0%;
+            transform: rotate(180deg);
+        }
+
+        /* 4. Böyük Xaotik Fon 404 Mətni */
+        .bg-glitch-text {
+            font-size: 15rem;
+            font-weight: 900;
+            color: rgba(129, 196, 8, 0.05); /* Çox açıq yaşıl fon */
+            position: absolute;
+            z-index: -1;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            user-select: none;
+            transition: color 0.5s ease;
+        }
+        
+        .elastic-icon-wrapper:hover ~ .bg-glitch-text {
+            color: rgba(255, 181, 36, 0.08); /* İkona toxunanda arxa fon narıncıya çalır */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Spinner Start -->
+    <div id="spinner" class="show w-100 vh-100 bg-white position-fixed translate-middle top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" role="status"></div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <!-- Navbar Start -->
+    <div class="container-fluid fixed-top">
+        <div class="container topbar bg-primary d-none d-lg-block">
+            <div class="d-flex justify-content-between">
+                <div class="top-info ps-2">
+                    <small class="me-3"><i class="fas fa-map-marker-alt me-2 text-secondary"></i><a href="#" class="text-white">1083 , Baku</a></small>
+                    <small class="me-3"><i class="fas fa-envelope me-2 text-secondary"></i><a href="#" class="text-white">ferma-bazar43@ferms.com</a></small>
+                </div>
+                <div class="top-link pe-2">
+                    <a href="#" class="text-white"><small class="text-white mx-2">Məxfilik Siyasəti</small>/</a>
+                    <a href="#" class="text-white"><small class="text-white mx-2">İstifadə Şərtləri</small>/</a>
+                    <a href="#" class="text-white"><small class="text-white ms-2">Satış və Geri Ödənişlər</small></a>
+                </div>
+            </div>
+        </div>
+        <div class="container px-0">
+            <nav class="navbar navbar-light bg-white navbar-expand-xl">
+                <a href="index.html" class="navbar-brand">
+                    <h1 class="text-primary fs-3 fw-bold m-0">Şakirin meyvə tərəvəz dükanı</h1>
+                </a>
+                <button class="navbar-toggler py-2 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars text-primary"></span>
+                </button>
+                <div class="collapse navbar-collapse bg-white" id="navbarCollapse">
+                    <div class="navbar-nav mx-auto">
+                        <a href="index.html" class="nav-item nav-link">Ana səhifə</a>
+                        <a href="shop.html" class="nav-item nav-link">Mağaza</a>
+                        <a href="shop-detail.html" class="nav-item nav-link">Məhsul detalları</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Səhifələr</a>
+                            <div class="dropdown-menu m-0 bg-secondary rounded-0">
+                                <a href="cart.html" class="dropdown-item">Səbət</a>
+                                <a href="checkout.html" class="dropdown-item">Ödəniş</a>
+                                <a href="testimonial.html" class="dropdown-item">Rəylər</a>
+                                <a href="404.html" class="dropdown-item active">Yeni Məhsullar</a>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="nav-item nav-link">Əlaqə</a>
+                    </div>
+                    <div class="d-flex m-3 me-0 align-items-center">
+                        <button class="btn-search btn border border-secondary btn-md-square rounded-circle bg-white me-4" data-bs-toggle="modal" data-bs-target="#searchModal">
+                            <i class="fas fa-search text-primary"></i>
+                        </button>
+                        <a href="cart.html" class="position-relative me-4 my-auto">
+                            <i class="fa fa-shopping-bag fa-2x"></i>
+                            <span id="cart-count" class="position-absolute bg-secondary rounded-circle d-flex align-items-center justify-content-center text-dark px-1" style="top:-5px; left:15px; height:20px; min-width:20px">0</span>
+                        </a>
+                        <a href="wishlist.html" class="position-relative me-4 my-auto">
+                            <i class="far fa-heart fa-2x" style="color: #81c408;"></i>
+                            <span id="wishlist-count" class="position-absolute rounded-circle d-flex align-items-center justify-content-center text-white px-1" style="top:-5px; left:15px; height:20px; min-width:20px; background-color: #81c408;">0</span>
+                        </a>
+                        <a href="me.html" class="my-auto">
+                            <i class="fas fa-user fa-2x text-primary"></i>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+
+    <!-- Main Content Content Start -->
+    <div class="container-fluid d-flex align-items-center justify-content-center position-relative" style="min-height: 100vh; pt-5; margin-top: 80px;">
+        
+        <!-- Arxa plandakı böyük rezin mətn -->
+        <div class="bg-glitch-text">404</div>
+
+        <div class="container text-center position-relative" style="z-index: 2;">
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+                    
+                    <!-- Hoverda dəli olan ikon sahəsi -->
+                    <div class="elastic-icon-wrapper mb-4">
+                        <i class="bi bi-exclamation-octagon display-1 elastic-icon"></i>
+                    </div>
+
+                    <!-- Sənin istədiyin xüsusi şüar və qəribə animasiyalı mətnlər -->
+                    <h1 class="display-4 fw-bold mb-3 weird-404-title">Problem çıxartdıq?</h1>
+                    <h3 class="text-secondary mb-4 weird-p-text" style="animation-delay: 0.4s;">...və ya problemləri həll edək!</h3>
+                    
+                    <p class="mb-5 text-muted fs-5 weird-p-text" style="animation-delay: 0.6s; max-w-600px; margin: 0 auto 3rem;">
+                        Görünür nəsə düz getmədi və tamamilə fərqli bir nöqtəyə gəlib çıxdın. Amma narahat olmağa dəyməyəcək bir problemdir. 
+                        Aşağıdakı düymədən istifadə edərək maye effekti ilə birbaşa ana səhifəyə süzülə bilərsən!
+                    </p>
+
+                    <!-- Maye daxili dolma effektli xüsusi düymə -->
+                    <a class="btn rounded-pill py-3 px-5 liquid-btn weird-p-text" style="animation-delay: 0.8s;" href="index.html">
+                        <span>Ana Səhifəyə Dön</span>
+                    </a>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Main Content End -->
+
+
+    <!-- Search Modal Start -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content rounded-0">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="searchModalLabel">Məhsul Axtarışı</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body d-flex align-items-center">
+                    <div class="input-group w-75 mx-auto d-flex">
+                        <input type="text" id="modal-search-input" class="form-control p-3" placeholder="Axtarmaq istədiyiniz məhsulun adını yazın...">
+                        <button type="button" id="btn-modal-search" class="btn btn-primary p-3" onclick="redirectToSearch()">
+                            <i class="fa fa-search text-white"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Search Modal End -->
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+
+    <script>
+        function redirectToSearch() {
+            const query = document.getElementById('modal-search-input').value.trim();
+            if (query !== "") {
+                window.location.href = "index.html?search=" + encodeURIComponent(query);
+            }
+        }
+        document.getElementById('modal-search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                redirectToSearch();
+            }
+        });
+    </script>
+</body>
+</html>

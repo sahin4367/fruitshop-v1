@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dəstək Mərkəzi - Şəhərin Meyvə Tərəvəz Dükani</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #81c408;
+            --dark-green: #5c8f03;
+            --orange-theme: #ffb524;
+            --light-bg: #f8f9fa;
+        }
+        .text-primary { color: var(--primary-green) !important; }
+        .bg-primary-green { background-color: var(--primary-green) !important; }
+        
+        .page-header {
+            background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url('https://images.unsplash.com/photo-1610348725531-843dff563e2c?q=80&w=1920') no-repeat center center;
+            background-size: cover;
+            padding: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Meyvə Yağışı Animasiya Sahəsi */
+        .fruit-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .falling-fruit {
+            position: absolute;
+            font-size: 24px;
+            animation: fall linear forwards;
+            opacity: 0.8;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(250px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Çat İnterfeysi */
+        .chat-card {
+            border: none;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            border-radius: 24px;
+            overflow: hidden;
+            background: white;
+        }
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+            padding: 20px;
+        }
+        .chat-body {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background-color: #f4f7f6;
+            scroll-behavior: smooth;
+        }
+        .msg-bubble {
+            max-width: 75%;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            position: relative;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+        .msg-bot {
+            background-color: white;
+            color: #333;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            align-self: flex-start;
+        }
+        .msg-user {
+            background-color: var(--primary-green);
+            color: white;
+            border-bottom-right-radius: 5px;
+            align-self: flex-end;
+            box-shadow: 0 2px 5px rgba(129, 196, 8, 0.2);
+        }
+        .chat-footer {
+            background: white;
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+        .btn-send {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            transition: 0.3s;
+        }
+        .btn-send:hover {
+            background-color: var(--dark-green);
+            transform: scale(1.05);
+        }
+        .support-type-badge {
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Yazır... İndikatoru */
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 20px;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            margin-bottom: 15px;
+        }
+        .typing-indicator span {
+            height: 8px;
+            width: 8px;
+            float: left;
+            margin: 0 2px;
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            animation: bounce 1.3s infinite both;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOPBAR -->
+    <div class="bg-primary-green text-white py-2 d-none d-xl-block" style="border-radius: 0 0 20px 20px; margin: 0 40px;">
+        <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
+            <div>
+                <span class="me-3"><i class="fas fa-map-marker-alt me-2 text-warning"></i> 1083 , Baku</span>
+                <span><i class="fas fa-envelope me-2 text-warning"></i> ferma-bazar43@ferms.com</span>
+            </div>
+            <div>
+                <a href="#" class="text-white text-decoration-none me-3 small">İstifadə Şərtləri</a> /
+                <a href="#" class="text-white text-decoration-none small">Satış və Geri Ödənişlər</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="container-fluid px-4 mt-3">
+        <nav class="navbar navbar-light bg-white navbar-expand-xl">
+            <a href="index.html" class="navbar-brand">
+                <h1 class="text-primary fs-3 fw-bold m-0">Şəhərin Meyvə Tərəvəz Dükani</h1>
+            </a>
+            <button class="navbar-toggler py-2 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="fa fa-bars text-primary"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse bg-white" id="navbarCollapse">
+                <div class="navbar-nav mx-auto">
+                    <a href="index.html" class="nav-item nav-link">Ana səhifə</a>
+                    <a href="shop.html" class="nav-item nav-link">Mağaza</a>
+                    <a href="shop-detail.html" class="nav-item nav-link">Məhsul detalları</a>
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Səhifələr</a>
+                        <div class="dropdown-menu m-0 bg-secondary rounded-0">
+                            <a href="cart.html" class="dropdown-item">Səbət</a>
+                            <a href="checkout.html" class="dropdown-item">Ödəniş</a>
+                            <a href="testimonial.html" class="dropdown-item">Rəylər</a>
+                            <a href="404.html" class="dropdown-item">Yeni Məhsullar</a>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="nav-item nav-link active">Əlaqə</a>
+                </div>
+                
+                <div class="d-flex m-3 me-0 align-items-center">
+                    <button class="btn-search btn border border-secondary btn-md-square rounded-circle bg-white me-4" data-bs-toggle="modal" data-bs-target="#searchModal">
+                        <i class="fas fa-search text-primary"></i>
+                    </button>
+                    <a href="cart.html" class="position-relative me-4 my-auto">
+                        <i class="fa fa-shopping-bag fa-2x" style="color: #81c408;"></i>
+                        <span id="cart-count" class="position-absolute bg-secondary rounded-circle d-flex align-items-center justify-content-center text-dark px-1" style="top:-5px; left:15px; height:20px; min-width:20px">0</span>
+                    </a>
+                    <a href="wishlist.html" class="position-relative me-4 my-auto">
+                        <i class="far fa-heart fa-2x" style="color: #81c408;"></i>
+                        <span id="wishlist-count" class="position-absolute rounded-circle d-flex align-items-center justify-content-center text-white px-1" style="top:-5px; left:15px; height:20px; min-width:20px; background-color: #81c408;">0</span>
+                    </a>
+                    <a href="me.html" class="my-auto">
+                        <i class="fas fa-user fa-2x text-primary"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- SƏHİFƏ BAŞLIĞI VƏ MEYVƏ YAĞIŞI ANIMASIYASI -->
+    <div class="container-fluid page-header text-center">
+        <div class="fruit-container" id="fruitRainZone"></div>
+        <h1 class="text-dark display-4 fw-bold" style="position: relative; z-index: 2;">Ağıllı Dəstək Mərkəzi</h1>
+        <ol class="breadcrumb justify-content-center mb-0" style="position: relative; z-index: 2;">
+            <li class="breadcrumb-item"><a href="index.html" class="text-primary text-decoration-none">Ana səhifə</a></li>
+            <li class="breadcrumb-item active text-dark">Canlı Dəstək</li>
+        </ol>
+    </div>
+
+    <!-- ƏSAS INTEGRATIV ÇAT DIZAYNI -->
+    <div class="container my-5">
+        <div class="row g-4 justify-content-center">
+            
+            <!-- Sol Panel - Dükan Məlumatları -->
+            <div class="col-lg-4">
+                <div class="bg-light p-4 rounded-4 border h-100">
+                    <h4 class="fw-bold text-dark mb-4">Bizimlə Əlaqə</h4>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-map-marker-alt text-primary fa-2x me-3"></i>
+                        <div>
+                            <h6 class="fw-bold mb-0">Ünvan:</h6>
+                            <p class="text-muted small">Bakı şəhəri, Fermerlər bazarı, Korpus 2</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-phone-alt text-primary fa-2x me-3"></i>
+                        <div>
+                            <h6 class="fw-bold mb-0">Telefon:</h6>
+                            <p class="text-muted small">+994 (55) 123-4567</p>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="mt-4 text-center">
+                        <img src="img/bot-odem.jpg" class="img-fluid rounded-3 mb-3 shadow-sm" alt="Bazar">
+                        <p class="text-muted small italic">"Süni intellekt köməkçimiz meyvələrin təzəliyi və çatdırılma barədə suallarınızı 7/24 cavablandırır."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ Panel - İnteraktiv Dəstək Modulu (AI & Socket Simulation) -->
+            <div class="col-lg-7">
+                <div class="card chat-card">
+                    
+                    <!-- Çat Başlığı -->
+                    <div class="chat-header d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <div class="position-relative me-3">
+                                <i class="fas fa-robot fa-2x bg-white text-primary p-2 rounded-circle"></i>
+                                <span class="position-absolute bottom-0 end-0 p-1 bg-success border border-white rounded-circle"></span>
+                            </div>
+                            <div>
+                                <h5 class="m-0 fw-bold" id="support-name">Şəhərin AI Botu</h5>
+                                <span class="support-type-badge" id="support-status"><i class="fas fa-sparkles me-1"></i> Süni İntellekt</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-warning text-dark fw-bold rounded-pill shadow-sm" id="btnSwitchOperator">
+                            <i class="fas fa-headset me-1"></i> Operatora Bağlan
+                        </button>
+                    </div>
+
+                    <!-- Çat Mesaj Sahəsi -->
+                    <div class="chat-body d-flex flex-column" id="chatContainer">
+                        
+                        <!-- Bot İlkin Salamlama Mesajı -->
+                        <div class="msg-bubble msg-bot animate__animated animate__fadeIn">
+                            Salam! Hörmətli müştəri, <b>Şəhərin meyvə tərəvəz dükanına</b> xoş gəlmisiniz! 🍎🥦
+                            Sizə bu gün necə kömək edə bilərəm? Məsələn, "çatdırılma", "təzə pomidor" və ya "endirimlər" haqqında soruşa bilərsiniz.
+                        </div>
+
+                        <!-- Yazır İndikatoru (JS ilə aktiv olunacaq) -->
+                        <div class="typing-indicator" id="typingIndicator">
+                            <span></span><span></span><span></span>
+                        </div>
+
+                    </div>
+
+                    <!-- Çat Giriş Sahəsi -->
+                    <div class="chat-footer">
+                        <form id="chatForm" class="d-flex align-items-center">
+                            <input type="text" id="userInput" class="form-control border-0 bg-light py-2.5 px-4 rounded-pill me-2" placeholder="Mesajınızı bura yazın..." autocomplete="off" required>
+                            <button type="submit" class="btn-send d-flex align-items-center justify-content-center">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap & Search Modal Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PURE JAVASCRIPT: ANIMASIYA, AI BOT VƏ SİMULYASİYA SINKRONİZASİYASI -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const fruitRainZone = document.getElementById("fruitRainZone");
+            const chatContainer = document.getElementById("chatContainer");
+            const chatForm = document.getElementById("chatForm");
+            const userInput = document.getElementById("userInput");
+            const typingIndicator = document.getElementById("typingIndicator");
+            const btnSwitchOperator = document.getElementById("btnSwitchOperator");
+            const supportName = document.getElementById("support-name");
+            const supportStatus = document.getElementById("support-status");
+
+            let currentMode = "AI"; // Rejimlər: AI və ya OPERATOR
+
+            // === 1. MEYVƏ YAĞIŞI ANIMASIYASI (Meyvələrlə animasiya qurulumu) ===
+            const fruits = ['🍎', '🍏', '🍊', '🍋', '🍌', '🍉', '🍇', '🍓', '🍒', '🍑', '🥝', '🥦', '🥕'];
+            
+            function createFallingFruit() {
+                const fruit = document.createElement("div");
+                fruit.classList.add("falling-fruit");
+                fruit.innerText = fruits[Math.floor(Math.random() * fruits.length)];
+                
+                // Təsadüfi koordinatlar və sürət
+                fruit.style.left = Math.random() * 100 + "%";
+                const duration = Math.random() * 3 + 2; // 2s - 5s arası
+                fruit.style.animationDuration = duration + "s";
+                
+                fruitRainZone.appendChild(fruit);
+                
+                // Animasiya bitdikdən sonra elementi silirik
+                setTimeout(() => { fruit.remove(); }, duration * 1000);
+            }
+            
+            // Hər 400ms-dən bir yeni meyvə bəxş etsin
+            setInterval(createFallingFruit, 400);
+
+            // === 2. ÇAT LOGİKASI VƏ AI / OPERATOR SİMULYASİYASI ===
+            
+            // Ssenarilərə əsasən cavab bazası (AI üçün)
+            const aiResponses = {
+                "salam": "Salam! Dükanımızın orqanik dünyasına xoş gəldiniz. Sizə hansı məhsulumuz maraqlıdır? 🍓",
+                "catdirilma": "Bakı daxilində çatdırılma 45 dəqiqə ərzində həyata keçirilir. 20 AZN üzəri sifarişlər ödənişsizdir! 🚀",
+                "meyve": "Hazırda ən təzə gələn meyvələrimiz: Quba alması 🍎, Şamaxı üzümü 🍇 və yerli gilasdır 🍒.",
+                "terevez": "Xaçmaz pomidoru 🍅 və Şəmkir xiyarı indicə daxil olub, tam təbiidir!",
+                "endirim": "Bu gün bütün göyərtilərdə 1 alana 1 hədiyyə kampaniyası var! 🌿",
+                "saqir": "Şəhərin dayı hazırda fermadadır, ən seçmə məhsulları bizə hazırlayır! 👨‍🌾"
+            };
+
+            // Mesajı ekrana basmaq funksiyası
+            function appendMessage(text, sender) {
+                const bubble = document.createElement("div");
+                bubble.classList.add("msg-bubble", sender === "user" ? "msg-user" : "msg-bot");
+                bubble.innerHTML = text;
+                
+                // İndikatordan dərhal əvvələ əlavə edirik ki, "yazır..." aşağıda qalsın
+                chatContainer.insertBefore(bubble, typingIndicator);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+
+            // Çat formunun göndərilməsi
+            chatForm.addEventListener("submit", function(e) {
+                e.preventDefault();
+                const text = userInput.value.trim();
+                if(!text) return;
+
+                // İstifadəçi mesajını əlavə et
+                appendMessage(text, "user");
+                userInput.value = "";
+
+                // Botun cavab vermə prosesi ("Yazır..." animasiyası)
+                typingIndicator.style.display = "block";
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+
+                setTimeout(() => {
+                    typingIndicator.style.display = "none";
+                    
+                    if (currentMode === "AI") {
+                        // Sadə NLP analiz
+                        let cleanText = text.toLowerCase();
+                        let response = "Anlamadım, amma çox maraqlı sualdır! Dilersinizsə yuxarıdan 'Operatora Bağlan' düyməsinə klikləyərək canlı dəstək ala bilərsiniz. 🍏";
+                        
+                        for(let key in aiResponses) {
+                            if(cleanText.includes(key)) {
+                                response = aiResponses[key];
+                                break;
+                            }
+                        }
+                        appendMessage(response, "bot");
+                    } else {
+                        // Canlı Operator rejimində (Socket simulyasiyası)
+                        const operatorReplies = [
+                            "Bəli, tamamilə doğrudur. Sifarişinizi sistemdə yoxlayıram, zəhmət olmasa 1 dəqiqə gözləyin. 👨‍💻",
+                            "Məhsullarımız hər səhər saat 06:00-da fermadan birbaşa mağazaya gəlir, tam arxayın ola bilərsiniz.",
+                            "Ünvanınızı tam dəqiqləşdirsəniz, kuryeri dərhal yönləndirərəm. 🚴‍♂️"
+                        ];
+                        let randomReply = operatorReplies[Math.floor(Math.random() * operatorReplies.length)];
+                        appendMessage(randomReply, "bot");
+                    }
+                }, 1200); // 1.2 saniyəlik təbii gecikmə simulyasiyası
+            });
+
+            // === 3. CANLI OPERATORA KEÇİD (SOCKET SIMULATION) ===
+            btnSwitchOperator.addEventListener("click", function() {
+                if(currentMode === "AI") {
+                    currentMode = "Operator";
+                    btnSwitchOperator.classList.replace("btn-warning", "btn-secondary");
+                    btnSwitchOperator.innerHTML = `<i class="fas fa-robot me-1"></i> AI Bota Keç`;
+                    
+                    typingIndicator.style.style = "block";
+                    setTimeout(() => {
+                        supportName.innerText = "Elnur (Müştəri Temsilçisi)";
+                        supportStatus.innerHTML = `<i class="fas fa-headset me-1"></i> Canlı Operator`;
+                        appendMessage("<b>Elnur</b> çat sisteminə qoşuldu. Sizə necə kömək edə bilərəm? 🎧", "bot");
+                    }, 1000);
+                } else {
+                    currentMode = "AI";
+                    btnSwitchOperator.classList.replace("btn-secondary", "btn-warning");
+                    btnSwitchOperator.innerHTML = `<i class="fas fa-headset me-1"></i> Operatora Bağlan`;
+                    supportName.innerText = "Şəhərin AI Botu";
+                    supportStatus.innerHTML = `<i class="fas fa-sparkles me-1"></i> Süni İntellekt`;
+                    appendMessage("Yenidən Süni İntellekt sisteminə keçid etdiniz. Buyurun, suallarınızı verə bilərsiniz!", "bot");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

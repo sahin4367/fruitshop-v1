@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tərəfdaşlarımız - Şakirin Aqrar Şəbəkəsi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-green: #81c408;
+            --dark-green: #5c8f03;
+            --orange-theme: #ffb524;
+            --dark-navy: #1f3e30;
+            --light-bg: #f4f7f6;
+            --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fafafa;
+        }
+
+        h1, h2, h3, h4, .navbar-brand {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* ==================== NAVBAR BREND UYĞUNLAŞDIRILMASI ==================== */
+        .fixed-top-wrapper {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            transition: var(--transition-smooth);
+        }
+
+        .topbar {
+            background-color: var(--primary-green) !important; /* Digər səhifələrlə eyni ana yaşıl */
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .navbar {
+            padding: 15px 0;
+            transition: var(--transition-smooth);
+        }
+
+        .text-primary-custom {
+            color: var(--primary-green) !important;
+        }
+
+        .navbar-brand h1 {
+            font-size: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar .nav-link {
+            font-weight: 500;
+            color: #45595b !important; /* Orijinal tünd boz-yaşıl tonu */
+            margin: 0 10px;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .navbar .nav-link:hover, .navbar .nav-link.active {
+            color: var(--primary-green) !important;
+        }
+
+        .navbar .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-green);
+            transition: var(--transition-smooth);
+        }
+
+        .navbar .nav-link:hover::after, .navbar .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* İkon Düymələri - Digər Səhifələrlə Tam Eyni (Fruitables Style) */
+        .navbar-icon-link {
+            color: var(--primary-green) !important;
+            transition: transform 0.2s;
+            text-decoration: none;
+        }
+        
+        .navbar-icon-link:hover {
+            transform: scale(1.1);
+            color: var(--dark-green) !important;
+        }
+
+        .badge-orange {
+            background-color: var(--orange-theme) !important;
+            color: #45595b !important;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        .badge-green {
+            background-color: var(--primary-green) !important;
+            color: white !important;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+
+        /* Search Düyməsi */
+        .btn-search-trigger {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--orange-theme) !important;
+            background: white;
+            color: var(--primary-green);
+            transition: var(--transition-smooth);
+        }
+        .btn-search-trigger:hover {
+            background: var(--orange-theme);
+            color: white;
+        }
+
+        /* ==================== HEADER HİSSƏ ==================== */
+        .page-header {
+            background: linear-gradient(135deg, rgba(31, 62, 48, 0.85), rgba(129, 196, 8, 0.75)), url('https://images.unsplash.com/photo-1578916171728-46686eac8d58?q=80&w=1920') no-repeat center center;
+            background-size: cover;
+            padding: 100px 0;
+            color: white;
+            margin-top: 140px; /* Topbar dəyişikliyinə görə tənzimləndi */
+            border-radius: 0 0 30px 30px;
+        }
+
+        /* ==================== MODERN ŞƏBƏKƏ KARTLARI VƏ ANİMASİYALAR ==================== */
+        .partner-card {
+            background: white;
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(129, 196, 8, 0.15);
+        }
+
+        .partner-img-wrapper {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            background: #f8f9fa;
+        }
+
+        .partner-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .partner-card:hover .partner-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+            color: var(--dark-navy);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            z-index: 2;
+        }
+
+        .partner-logo-overlay {
+            position: absolute;
+            bottom: -25px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            z-index: 3;
+            padding: 10px;
+        }
+
+        .partner-logo-overlay i {
+            font-size: 24px;
+            color: var(--primary-green);
+        }
+
+        /* Sol Menyu Filtrasiyası */
+        .filter-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .category-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 6px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .category-link:hover, .category-link.active {
+            background: rgba(129, 196, 8, 0.1);
+            color: var(--dark-green);
+            padding-left: 22px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-navy);
+            color: #cedad4;
+            padding: 80px 0 30px 0;
+            margin-top: 100px;
+            border-radius: 30px 30px 0 0;
+        }
+        .footer a {
+            color: rgba(255,255,255,0.6);
+            transition: var(--transition-smooth);
+        }
+        .footer a:hover {
+            color: var(--primary-green);
+            padding-left: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid fixed-top px-0 fixed-top-wrapper">
+      <div class="container-fluid topbar d-none d-lg-block">
+        <div class="container px-0 d-flex justify-content-between text-white">
+          <div class="top-info">
+            <span class="me-3"><i class="fas fa-map-marker-alt me-2 text-warning"></i>1083 Baku, Azerbaijan</span>
+            <span><i class="fas fa-envelope me-2 text-warning"></i>ferma-bazar43@ferms.com</span>
+          </div>
+          <div class="top-link">
+            <a href="#" class="text-white text-decoration-none mx-2"><small>Logistika</small></a>/
+            <a href="#" class="text-white text-decoration-none mx-2"><small>Fermer Portalı</small></a>/
+            <a href="#" class="text-white text-decoration-none ms-2"><small>Müqavilələr</small></a>
+          </div>
+        </div>
+      </div>
+        
+      <div class="container px-0">
+        <nav class="navbar navbar-expand-xl navbar-light py-3">
+            <a href="index.html" class="navbar-brand">
+                <h1 class="text-primary-custom fw-bold m-0">Şəhərin <span style="color: var(--dark-navy)">Mağaza və Tədbirləri</span></h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="fa fa-bars text-primary-custom"></span>
+            </button>
+
+            <div class="collapse navbar-collapse bg-white" id="navbarCollapse">
+                <div class="navbar-nav mx-auto">
+                    <a href="index.html" class="nav-item nav-link">Ana Səhifə</a>
+                    <a href="shop.html" class="nav-item nav-link active">Şəbəkələr & Bazarlar</a>
+                    <a href="contact.html" class="nav-item nav-link">Əlaqə</a>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 m-3 m-xl-0">
+                    <button class="btn btn-search-trigger rounded-circle d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;" data-bs-toggle="modal" data-bs-target="#searchModal">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    
+                    <a href="cart.html" class="position-relative p-2 navbar-icon-link">
+                        <i class="fa fa-shopping-bag fa-2x"></i>
+                        <span id="cart-count" class="position-absolute badge-orange rounded-circle d-flex align-items-center justify-content-center px-1" style="top:0px; right:0px; height:20px; min-width:20px;">0</span>
+                    </a>
+                    
+                    <a href="wishlist.html" class="position-relative p-2 navbar-icon-link">
+                        <i class="far fa-heart fa-2x"></i>
+                        <span id="wishlist-count" class="position-absolute badge-green rounded-circle d-flex align-items-center justify-content-center px-1" style="top:0px; right:0px; height:20px; min-width:20px;">0</span>
+                    </a>
+                    
+                    <a href="me.html" class="p-2 navbar-icon-link">
+                        <i class="fas fa-user fa-2x"></i>
+                    </a>
+                </div>  
+            </div>
+        </nav>
+      </div>
+    </div>
+
+    <div class="container-fluid page-header text-center">
+        <h1 class="display-5 fw-bold text-white mb-2">Makro Tərəfdaş Şəbəkələrimiz</h1>
+        <p class="lead text-white-50">İri supermarketlər zənciri, logistik mərkəzlər və mərkəzi aqrar bazarlar</p>
+    </div>
+
+    <div class="container my-5">
+        <div class="row g-4">
+            
+            <div class="col-lg-3">
+                <div class="filter-section mb-4">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fas fa-building text-primary me-2"></i>Ticarət Sektoru</h5>
+                    <div id="categoryFilterGroup">
+                        <div class="category-link active" data-category="all"><span>Hamısı</span> <span class="badge bg-light text-dark rounded-pill">6</span></div>
+                        <div class="category-link" data-category="market"><span>Hipermarketlər</span> <span class="badge bg-light text-dark rounded-pill">3</span></div>
+                        <div class="category-link" data-category="bazar"><span>İri Topdan Bazarlar</span> <span class="badge bg-light text-dark rounded-pill">3</span></div>
+                    </div>
+                </div>
+
+                <div class="bg-dark text-white p-4 rounded-4 text-center shadow-sm">
+                    <i class="fas fa-truck-loading text-primary fa-3x mb-3"></i>
+                    <h5 class="fw-bold">Françayzinq & Tədarük</h5>
+                    <p class="small text-muted mt-2">Öz ferma məhsullarınızı bu şəbəkələrdə satmaq üçün logistika müqaviləsi imzalayın.</p>
+                    <a href="contact.html" class="btn btn-custom btn-sm w-100 mt-2">Müraciət Et</a>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <div class="row g-4" id="productsGrid">
+                    
+                    <div class="col-md-6 product-item" data-type="market">
+                        <div class="card partner-card h-100">
+                            <div class="partner-img-wrapper">
+                                <span class="status-badge">Hipermarket Şəbəkəsi</span>
+                                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=800" alt="Bravo">
+                                <div class="partner-logo-overlay"><i class="fas fa-store"></i></div>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="fw-bold text-dark mb-2">Bravo Supermarketlər Sistemi</h4>
+                                <p class="text-muted small">Azərbaycanın ən böyük hipermarket zənciri. Təzə aqrar məhsulların birbaşa logistik tədarük nöqtəsi.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-4">
+                                    <span class="badge bg-success px-3 py-2 rounded-pill">Aktiv Tədarük</span>
+                                    <a href="shop-detail.html" class="btn btn-outline-success btn-sm rounded-pill px-4">Filialları Gör</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 product-item" data-type="bazar">
+                        <div class="card partner-card h-100">
+                            <div class="partner-img-wrapper">
+                                <span class="status-badge">Mərkəzi Bazar</span>
+                                <img src="img/yasil-nbazar.jpg" alt="Yaşıl Bazar">
+                                <div class="partner-logo-overlay"><i class="fas fa-seedling"></i></div>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="fw-bold text-dark mb-2">Yaşıl Bazar Korpusu</h4>
+                                <p class="text-muted small">Bakının ən məşhur, yerli və orqanik kənd təsərrüfatı məhsullarının topan və pərakəndə satış mərkəzi.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-4">
+                                    <span class="badge bg-success px-3 py-2 rounded-pill">Topdan Satış</span>
+                                    <a href="shop-detail.html" class="btn btn-outline-success btn-sm rounded-pill px-4">Stendləri Araşdır</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 product-item" data-type="market">
+                        <div class="card partner-card h-100">
+                            <div class="partner-img-wrapper">
+                                <span class="status-badge">Yaxın Market Şəbəkəsi</span>
+                                <img src="img/arazcik.jpg" alt="Araz">
+                                <div class="partner-logo-overlay"><i class="fas fa-shopping-basket"></i></div>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="fw-bold text-dark mb-2">Araz Supermarketlər Şəbəkəsi</h4>
+                                <p class="text-muted small">"Sizə yaxın, qiyməti bəlli" devizi ilə ölkə daxili yüzlərlə filialı olan geniş distribütor və satış nöqtəmiz.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-4">
+                                    <span class="badge bg-success px-3 py-2 rounded-pill">Sürətli Satış</span>
+                                    <a href="shop-detail.html" class="btn btn-outline-success btn-sm rounded-pill px-4">Bölgələr</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 product-item" data-type="bazar">
+                        <div class="card partner-card h-100">
+                            <div class="partner-img-wrapper">
+                                <span class="status-badge">Logistik Qovşaq</span>
+                                <img src="img/meyveli-sed.jpg" alt="Meyveli">
+                                <div class="partner-logo-overlay"><i class="fas fa-truck"></i></div>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="fw-bold text-dark mb-2">Meyvəli Aqrar Ticarət Mərkəzi</h4>
+                                <p class="text-muted small">Rayonlardan gələn meyvə və tərəvəzlərin Bakı daxili paylanmasından cavabdeh olan ən böyük anbar-bazar kompleksi.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-4">
+                                    <span class="badge bg-warning text-dark px-3 py-2 rounded-pill">İri Logistika</span>
+                                    <a href="shop-detail.html" class="btn btn-outline-success btn-sm rounded-pill px-4">Anbar Girişi</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 product-item" data-type="market">
+                        <div class="card partner-card h-100">
+                            <div class="partner-img-wrapper">
+                                <span class="status-badge">Premium Market</span>
+                                <img src="img/tamstore.jpg" alt="Tamstore">
+                                <div class="partner-logo-overlay"><i class="fas fa-award"></i></div>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="fw-bold text-dark mb-2">Tamstore Eksklüziv</h4>
+                                <p class="text-muted small">Premium seqmentə xidmət edən, seçilmiş və yüksək keyfiyyətli ekoloji orqanik məhsulların retail mərkəzi.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-4">
+                                    <span class="badge bg-success px-3 py-2 rounded-pill">Premium Tədarük</span>
+                                    <a href="shop-detail.html" class="btn btn-outline-success btn-sm rounded-pill px-4">Məhsullar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 product-item" data-type="bazar">
+                        <div class="card partner-card h-100">
+                            <div class="partner-img-wrapper">
+                                <span class="status-badge">Regional Şəbəkə</span>
+                                <img src="img/grand-mart5.jpg" alt="Grandmart">
+                                <div class="partner-logo-overlay"><i class="fas fa-map-marked-alt"></i></div>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="fw-bold text-dark mb-2">Grandmart & Bolmart Qrupu</h4>
+                                <p class="text-muted small">Bakı və Abşeron ərazisində geniş mağazalar zənciri ilə kənd təsərrüfatı mallarını birbaşa kütləyə çatdıran tərəfdaşımız.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-4">
+                                    <span class="badge bg-success px-3 py-2 rounded-pill">Geniş Şəbəkə</span>
+                                    <a href="shop-detail.html" class="btn btn-outline-success btn-sm rounded-pill px-4">İnteqrasiya</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h4 class="fw-bold text-white mb-3">Şəhərin Aqrar Logistika</h4>
+                    <p class="small text-white-50">Ölkənin ən iri retail şəbəkələri və topdansatış bazarları ilə kəndli arasında birbaşa rəqəmsal körpü yaradırıq.</p>
+                </div>
+                <div class="col-6 col-lg-4 offset-lg-2">
+                    <h6 class="fw-bold text-white mb-3">İnteqrasiya Linkləri</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="index.html">B2B Portalı</a></li>
+                        <li class="mb-2"><a href="shop.html">Şəbəkələr</a></li>
+                        <li class="mb-2"><a href="contact.html">Korporativ Əlaqə</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2">
+                    <h6 class="fw-bold text-white mb-3">Dəstək</h6>
+                    <p class="small text-white-50 mb-2"><i class="fas fa-phone me-2 text-warning"></i> +994 (55) 123-4567</p>
+                </div>
+            </div>
+            <hr class="bg-white-50 my-4">
+            <div class="row small text-white-50">
+                <div class="col-md-6">
+                    <p class="m-0">&copy; 2026 Şəhərin Aqrar Şəbəkəsi. Bütün hüquqlar qorunur.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="m-0">Hazırladı: <span class="text-white fw-bold">Sahin Quliyev</span></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content rounded-0">
+          <div class="modal-header">
+            <h5 class="modal-title">Şəbəkə və ya Bazar Axtarışı</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Bağla"></button>
+          </div>
+          <div class="modal-body d-flex align-items-center">
+            <form id="searchForm" class="input-group w-75 mx-auto d-flex">
+              <input type="search" id="modalSearchInput" class="form-control p-3" placeholder="Şəbəkə adı yazın (Bravo, Araz, Yaşıl Bazar...)" autocomplete="off"/>
+              <span id="search-icon-1" class="input-group-text p-3" style="cursor: pointer;"><i class="fa fa-search"></i></span>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const categoryLinks = document.querySelectorAll(".category-link");
+            const productItems = document.querySelectorAll(".product-item");
+            const searchInput = document.getElementById("modalSearchInput");
+            const searchForm = document.getElementById("searchForm");
+
+            // --- KATEQORİYA FİLTRİ (Zərif Keçidlərlə) ---
+            categoryLinks.forEach(link => {
+                link.addEventListener("click", function() {
+                    categoryLinks.forEach(item => item.classList.remove("active"));
+                    this.classList.add("active");
+
+                    const selectedCategory = this.getAttribute("data-category");
+
+                    productItems.forEach(item => {
+                        const itemType = item.getAttribute("data-type");
+                        
+                        if (selectedCategory === "all" || itemType === selectedCategory) {
+                            item.style.display = "block";
+                            setTimeout(() => { item.style.opacity = "1"; item.style.transform = "scale(1)"; }, 50);
+                        } else {
+                            item.style.opacity = "0";
+                            item.style.transform = "scale(0.95)";
+                            setTimeout(() => { item.style.display = "none"; }, 350);
+                        }
+                    });
+                });
+            });
+
+            // --- CANLI AXTARIŞ LOGİKASI ---
+            function performSearch() {
+                const query = searchInput.value.toLowerCase().trim();
+                
+                productItems.forEach(item => {
+                    const title = item.querySelector("h4").innerText.toLowerCase();
+                    if (title.includes(query)) {
+                        item.style.display = "block";
+                        setTimeout(() => { item.style.opacity = "1"; }, 50);
+                    } else {
+                        item.style.opacity = "0";
+                        setTimeout(() => { item.style.display = "none"; }, 300);
+                    }
+                });
+            }
+
+            searchInput.addEventListener("input", performSearch);
+
+            searchForm.addEventListener("submit", function(e) {
+                e.preventDefault();
+                performSearch();
+                const modal = bootstrap.Modal.getInstance(document.getElementById('searchModal'));
+                if (modal) modal.hide();
+            });
+        });
+    </script>
+</body>
+</html>
